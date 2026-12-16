@@ -14,6 +14,21 @@ There is one heap of beans. Two players take turns removing between 1 and Y bean
 
 Some heap sizes are losing for the player about to move. The question is how those losing sizes are spaced. With E = Y + 1, the natural guess is that they come every E beans, and sometimes a gap of D = Y + 2 appears instead.
 
+**A short game, cap Y = 3 (take 1, 2 or 3).** The losing heap sizes are 0, 4, 8, 12, … Start at 10 beans:
+
+```mermaid
+flowchart LR
+  S["10 beans"] -->|"Ann takes 2"| T["8: a losing size;<br/>Bob may not take 2"]
+  T -->|"Bob takes 3"| U["5"]
+  U -->|"Ann takes 1"| V["4: losing again;<br/>Bob may not take 1"]
+  V -->|"Bob takes 2"| W["2"]
+  W -->|"Ann may not take 2,<br/>so she takes 1"| X["1 bean, but Bob may not<br/>take 1: he cannot move<br/>and loses"]
+```
+
+![Losing heap sizes on the number line for caps 3, 7 and 31](figures/fig0_number_lines.png)
+
+With cap 3 the losing sizes are evenly spaced. With cap 7 a longer gap appears every third step, and with cap 31 every fourth.
+
 ![Gaps between losing positions for every cap up to 63](figures/fig1_gap_grid.png)
 
 ## What was found
@@ -30,7 +45,7 @@ Both proofs are by induction and hold for heaps of any size. The computer checks
 | Path | Contents |
 |---|---|
 | `dudeney-subtraction-game.pdf` / `.tex` | the note |
-| `figures/` | the two figures and `make_figures.py` |
+| `figures/` | the three figures and `make_figures.py` |
 | `scripts/game.py` | the recurrence against an explicit game, caps 1 to 24 |
 | `scripts/game.c` | fast check of both theorems, caps up to 1024 |
 | `scripts/explicit.c`, `scripts/gaps.c`, `scripts/table_check.py` | explicit-state game and a check of the 2025 list's table |

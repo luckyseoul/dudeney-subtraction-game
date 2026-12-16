@@ -61,3 +61,20 @@ axs[-1].set_xlabel("heap size (beans)")
 axs[0].set_title("For Y+1 = 2^(2k+1) the gaps repeat as D followed by k copies of E (Theorem 2)",loc="left",fontweight="bold",fontsize=10)
 fig.tight_layout(); fig.savefig(out/"fig2_long_periods.png"); plt.close(fig)
 print("ok")
+
+# Figure 0: where the losing positions sit for three caps
+fig,axs=plt.subplots(3,1,figsize=(9.5,4.2),dpi=160,sharex=True)
+for ax,Y in zip(axs,(3,7,31)):
+    E,D=Y+1,Y+2; P=[p for p in pearls(Y,200) if p<=200]
+    ax.axhline(0,color=GREY,lw=1.2,zorder=1)
+    for a,b in zip(P,P[1:]):
+        ax.plot([a,b],[0,0],color=TEAL if b-a==E else AMBER,lw=4,solid_capstyle="butt",zorder=2)
+    ax.scatter(P,[0]*len(P),s=28,color=INK,zorder=3)
+    ax.set_yticks([]); ax.spines["left"].set_visible(False); ax.set_ylim(-1,1)
+    ax.text(-4,0,f"take 1 to {Y}",ha="right",va="center",fontsize=10,fontweight="bold")
+    ax.text(203,0.45,f"E = {E}, D = {D}",ha="right",va="bottom",fontsize=8.5,color=SOFT)
+axs[-1].set_xlim(0,203); axs[-1].set_xlabel("pile size  (dots: the player to move loses)")
+fig.suptitle("Losing pile sizes: teal gaps have length E = cap + 1, amber gaps have length D = cap + 2",
+             x=0.02,ha="left",fontweight="bold",fontsize=11)
+fig.tight_layout(rect=(0.09,0,1,0.95)); fig.savefig(out/"fig0_number_lines.png"); plt.close(fig)
+print("fig0 ok", pearls(3,40), pearls(7,60))

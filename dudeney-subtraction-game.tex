@@ -1,33 +1,44 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,top=0.85in,bottom=0.75in,left=0.95in,right=0.95in,headsep=14pt,headheight=14pt,footskip=26pt]{geometry}
-\usepackage{lmodern}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,array}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.88in,right=0.88in,top=0.9in,bottom=0.85in,headsep=0.3in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb}
 \usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
 \usepackage{fancyhdr}
+\usepackage{booktabs,array}
 \usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-\definecolor{ink}{RGB}{22,46,67}
-\definecolor{teal}{RGB}{7,107,103}
-\definecolor{soft}{RGB}{88,104,118}
-\color{ink}
+\usepackage{needspace}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{103449}
+\definecolor{teal}{HTML}{006862}
+\definecolor{boxbg}{HTML}{EAF6F3}
+\definecolor{pale}{HTML}{B8CFD3}
+\definecolor{slate}{HTML}{496779}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=teal,urlcolor=teal,pdfauthor={Nicholas Perry},pdftitle={Two predictions on the subtraction game D.U.D.E.N.E.Y.}]{hyperref}
+
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\newcommand{\notesection}{}
+\setlength{\parskip}{0.42em}
+\linespread{0.985}
+
+\titleformat{\section}{\color{navy}\sffamily\LARGE\bfseries}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\newcommand{\head}[1]{\par\needspace{4\baselineskip}\vspace{0.35em}{\color{navy}\sffamily\bfseries #1}\par\vspace{-0.15em}}
+\newcommand{\lab}[1]{\textcolor{teal}{\textbf{#1}}\enspace}
+\newtcolorbox{thmbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=0.7em,after skip=0.7em}
+
+\setlength{\headheight}{15.5pt}
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{{\color{ink}\hrule height 0.4pt}}
-\fancyhead[L]{\sffamily\bfseries\small\color{teal}\MakeUppercase{\notesection}}
-\fancyhead[R]{\sffamily\small\color{soft}RESEARCH NOTE\quad/\quad 16 DECEMBER 2026}
-\fancyfoot[L]{\sffamily\footnotesize\color{ink}Independent draft \ $\cdot$ \ Historical priority unverified}
-\fancyfoot[R]{\sffamily\bfseries\small\color{teal}\thepage}
-\newcounter{secn}
-\newcommand{\pagetitle}[1]{\par\needspace{8\baselineskip}\vspace{12pt}\refstepcounter{secn}{\sffamily\bfseries\Large\color{ink}\arabic{secn}\quad #1\par}\vspace{2pt}}
-\newcommand{\sub}[1]{\needspace{5\baselineskip}\vspace{4pt}{\sffamily\bfseries\color{teal}#1\par}}
+\fancyhead[L]{\small\sffamily\textcolor{navy}{\textbf{Combinatorial games}\quad D.U.D.E.N.E.Y.}}
+\fancyhead[R]{\small\sffamily\textcolor{slate}{Research draft\quad 16 December 2026}}
+\fancyfoot[L]{\small\sffamily\textcolor{slate}{Nicholas Perry}}
+\fancyfoot[R]{\small\sffamily\textcolor{navy}{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height 0.4pt\hfill}}
+
 \newcommand{\pagenote}[1]{}
-\newcommand{\thm}{\textbf{Theorem.}\ }
 \newcommand{\den}{\operatorname{den}}
 \newcommand{\hh}{\widehat h}
 \newcommand{\Q}{\mathbb{Q}}
@@ -35,16 +46,16 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\NOR}{\operatorname{NOR}}
 \newcommand{\lcm}{\operatorname{lcm}}
-\usepackage{needspace}
-\newcommand{\notetitle}[2]{{\raggedright\sffamily\bfseries\huge\color{ink}#1\par}\vspace{8pt}{\small\color{soft}\sffamily 16 December 2026\par}\vspace{10pt}
-{\setlength{\leftskip}{1.5em}\setlength{\rightskip}{1.5em}\small\textbf{Abstract.}\ #2\par}\vspace{4pt}}
-\newcommand{\notesrefs}[2]{\par\vspace{12pt}{\sffamily\bfseries\Large\color{ink}Notes\par}\vspace{2pt}{\small #1\par}\vspace{6pt}{\sffamily\bfseries\large\color{ink}References\par}\vspace{2pt}{\small\begin{enumerate}\setlength{\itemsep}{1pt}#2\end{enumerate}\par}}
 
 \begin{document}
-\renewcommand{\notesection}{The subtraction game D.U.D.E.N.E.Y.}
-\thispagestyle{fancy}
-\notetitle{Two predictions on the subtraction game D.U.D.E.N.E.Y.}{In D.U.D.E.N.E.Y., two players remove between 1 and $Y$ beans from a heap and may not repeat the preceding move size. Guy and Nowakowski predicted that the cap $Y=3\cdot4^k-1$ gives evenly spaced losing positions, and that the periods of the losing-position gaps are unbounded. This note proves both. All gaps equal $Y+1$ exactly when the exponent of two in $Y+1$ is even. For $Y+1=2^{2k+1}$ with $k\ge2$, the gap sequence is $(DE^k)^\infty$ with $E=Y+1$, $D=Y+2$, so its least period is $k+1$.}
-\pagetitle{When the losing positions are evenly spaced}
+{\raggedright\color{navy}\sffamily\bfseries\fontsize{24}{28}\selectfont Two predictions on the subtraction game D.U.D.E.N.E.Y.\par}
+\vspace{0.6em}
+Nicholas Perry\qquad\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\hfill Independent researcher, Council Bluffs, Iowa
+\vspace{0.3em}
+
+\lab{Abstract.}In D.U.D.E.N.E.Y., two players remove between 1 and $Y$ beans from a heap and may not repeat the preceding move size. Guy and Nowakowski predicted that the cap $Y=3\cdot4^k-1$ gives evenly spaced losing positions, and that the periods of the losing-position gaps are unbounded. This note proves both. All gaps equal $Y+1$ exactly when the exponent of two in $Y+1$ is even. For $Y+1=2^{2k+1}$ with $k\ge2$, the gap sequence is $(DE^k)^\infty$ with $E=Y+1$, $D=Y+2$, so its least period is $k+1$.
+
+\section{When the losing positions are evenly spaced}
 Guy and Nowakowski recorded two predictions in 2009 about the game D.U.D.E.N.E.Y.: that the cap $Y=2^{2k+1}+2^{2k}-1$ gives simple period $E$ for all $k$, and that the periods of the pearl-strings become arbitrarily long. Both appear in the 2025 list of unsolved problems. Here are proofs for both. The full pattern for every choice of move cap is a separate question. These lists credit earlier progress on odd caps to M.~Wallace and A.~Jaffray (1996, 2002) and to M.~Wallace, A.~Fink and K.~Saff (2009); even caps are easy and are treated in \emph{Winning Ways}.
 
 Two players take turns removing between 1 and $Y$ beans from a single heap. A player may not repeat the preceding move size. Whoever cannot move loses. Let $W(n)$ be the winning moves from $n$ beans with no initial ban. A \emph{pearl} is a size with $W(n)=\varnothing$, including zero. A move of size $a$ bans just that response, hence
@@ -53,8 +64,10 @@ a\in W(n)\iff W(n-a)\subseteq\{a\}\qquad(1\le a\le\min(Y,n)).
 \end{equation}
 Write $E=Y+1$, $D=Y+2$. Measure the first gap from the empty heap and each later gap from the preceding pearl.
 
-\sub{The first prediction, with a converse}
-\thm All gaps equal $E$ if and only if the exponent $\nu_2(E)$ of two in $E$ is even. In particular the prediction holds for $Y=3\cdot4^k-1$.
+\head{The first prediction, with a converse}
+\begin{thmbox}
+\lab{Theorem.}All gaps equal $E$ if and only if the exponent $\nu_2(E)$ of two in $E$ is even. In particular the prediction holds for $Y=3\cdot4^k-1$.
+\end{thmbox}
 
 From $P+t$ with $P$ a pearl and $1\le t<E$, taking $t$ always wins. Write $A_P(t)=1$ if it is the only winner, and 0 otherwise. Suppose all previous gaps equal $E$. Any additional winner $a$ must land on a position whose only winning move is $a$. The landing point lies inside the current block or its predecessor, at offset $a$ from that block's pearl. Thus $2a=t$ or $2a=E+t$, respectively. The second option is absent in the initial block.
 
@@ -64,13 +77,15 @@ where brackets denote a truth value. For odd $t$ neither equation has an integra
 
 At $P+E$ only $a=E/2$ could win by \eqref{eq:rec}. For odd $E$ it is unavailable. For even $E$ it wins exactly when $d-1$ is even. Thus even $d$ gives the next pearl at $P+E$ indefinitely, and odd $d$ rules out even the first gap $E$.
 
-\sub{Example}
+\head{Example}
 With a cap of 11, $E=12=2^2\cdot3$. The unrestricted losing positions are exactly $0,12,24,\dots$. With a cap of 31, the first possible gap of 32 fails, as removing 16 leaves the opponent facing a heap of 16 with its only winning move prohibited. Section~2 proves the exact repeating pattern for that cap and infinitely many others.
 
 
 
-\pagetitle{The gaps have unbounded least periods}
-\thm For $E=2^{2k+1}$, $k\ge2$, the gap sequence is $(DE^k)^\infty$, one $D$ followed by $k$ copies of $E$ repeatedly. Its least period in letters is $k+1$.
+\section{The gaps have unbounded least periods}
+\begin{thmbox}
+\lab{Theorem.}For $E=2^{2k+1}$, $k\ge2$, the gap sequence is $(DE^k)^\infty$, one $D$ followed by $k$ copies of $E$ repeatedly. Its least period in letters is $k+1$.
+\end{thmbox}
 
 At a pearl $P$ the gap equals $E$ when $A_P(E/2)=0$. Otherwise $W(P+E)=\{E/2\}$, and $P+D$ is a pearl. Taking one leaves the response $E/2>1$, and any larger winning move would force $2a=D$, impossible. Call a block starting at a pearl an $E$ or $D$ block according to its gap.
 
@@ -78,20 +93,20 @@ At offset $1\le t<E$, besides taking $t$, a winning move must land on a singleto
 
 Initially only the first halving rule applies, so $A(t)=[\nu_2(t)\text{ even}]$ and the first gap is $D$. In an initial block or any block following $E$, odd offsets have indicator one and offsets of valuation one have indicator zero by halving.
 
-\sub{Tracking the change after a long gap}
+\head{Tracking the change after a long gap}
 Start with a $D$ block having the preceding property. Index the blocks that come after it $i=0,1,\dots$ through the next $D$ block, or indefinitely if none occurs. Thus block $0$ starts at the pearl that ends the $D$ block, and its predecessor has the odd length $D$. Let $B_i(j,u)=A_i(2^ju)$ for $u$ odd and $1\le2^ju<E$. In block zero each even offset can only halve within the block, since $D+t$ is odd, so $B_0$ toggles with $j$. For $u\equiv1\bmod4$ the preceding offset $(D+u)/2$ is odd, hence $B_0(0,u)=0$. For $u\equiv3\bmod8$ that offset has valuation one, hence $B_0(0,u)=1$. Both offsets are legal and neither case contains the exception $E/2-1\equiv7\bmod8$.
 
 For $i\ge1$, $B_i(0,u)=1$ and, for $j\ge1$, both halving rules give
 \[ B_i(j,u)=\NOR\bigl(B_i(j-1,u),\,B_{i-1}(j-1,u+2^{2k+1-j})\bigr). \]
 Here NOR equals one exactly when both inputs vanish. For $u\equiv1\bmod4$ and $j\le2k-1$, induction gives $B_i(j,u)=[j\text{ even}]$ when $j<2i$ and $[j\text{ odd}]$ otherwise. The shift preserves the residue. Away from $j=2i-1,2i$ both inputs follow the same alternating rule. At those two boundary indices respectively the first and second inputs are one, giving zero as required.
 
-\sub{The other residue class}
+\head{The other residue class}
 For $u\equiv3\bmod8$ and $j\le2k-2$, the shift preserves the residue modulo eight. The two inputs agree and alternate, giving $B_i(j,u)=[j\text{ even}]$ by induction. Hence $B_i(2k-1,3)=0$ in every applicable block, by toggling for block zero and the first input of NOR otherwise.
 
 The hypothesis $k\ge2$ is needed here. For $k=1$ the exception $E/2-1=3$ falls in the class $u\equiv3\bmod8$, and indeed the cap 7 gives the period $DEE$ rather than $DE$.
 
 
-\pagetitle{Closing the period}
+\section{Closing the period}
 At $j=2k$ and $u=1$, the shifted odd argument of the preceding block is precisely 3. This is why the second residue class in Section~2 is needed. It removes the only possible interference from the preceding block at that step.
 
 At the decisive offset $E/2$ the second input is consequently zero when $i\ge1$, and for the initial block after $D$ the toggle gives the same identity. It follows that
@@ -110,17 +125,24 @@ Move cap $Y$ & $k$ & First repeating block of gaps & Least period\\
 \end{tabular}
 \end{center}
 
-\sub{Reading the first row}
+\head{Reading the first row}
 At move cap 31, the unrestricted losing positions begin $0,33,65,97,130,162,194$. Each gap of 33 is followed by two gaps of 32. The period measured in gaps is three. Measured in beans the repeating block spans 97. Those two notions of period differ, and it is the number of gaps per block that was conjectured to be unbounded.
 
-\sub{Checks and scope}
+\head{Checks and scope}
 The verifier compares recurrence \eqref{eq:rec} with a separate computation that records the previous move explicitly for $1\le Y\le24$. It tests the equal-gap criterion up to eight blocks for $1\le Y\le1024$ and two complete repetitions of the long-period family for $2\le k\le9$. An independent reimplementation confirms the criterion for every $Y\le1024$ over 40 blocks and the family for $2\le k\le7$ over three periods. These finite checks support the implementation. Both period proofs are by induction for arbitrary game lengths.
 
 This note answers two predictions that appeared on a published open-problem list. The dates refer to the sources. No assertion is made that either question was continuously open from its first appearance or that these are the earliest proofs.
-\notesrefs{The predictions are in Guy and Nowakowski [1] and again in Nowakowski [2]; the earlier lists are [3, 4], and the earlier description of the game is in [5]. In the source bundle, the verifier and its exact outputs reproduce the checks in Section~3; standard Python 3.10 or later suffices. The arguments have not been peer reviewed.}{\item R.~K.~Guy and R.~J.~Nowakowski, Unsolved problems in combinatorial games, \emph{Games of No Chance 3} (2009), A10, pp.~471--472.
+\section*{Notes}
+{\small The predictions are in Guy and Nowakowski [1] and again in Nowakowski [2]; the earlier lists are [3, 4], and the earlier description of the game is in [5]. In the source bundle, the verifier and its exact outputs reproduce the checks in Section~3; standard Python 3.10 or later suffices.\par}
+
+\section*{References}
+{\small\begin{enumerate}\setlength{\itemsep}{1pt}\item R.~K.~Guy and R.~J.~Nowakowski, Unsolved problems in combinatorial games, \emph{Games of No Chance 3} (2009), A10, pp.~471--472.
 \item R.~J.~Nowakowski, Unsolved problems in combinatorial games, \emph{Games of No Chance 6} (2025), A10, pp.~63--64.
 \item R.~K.~Guy, Unsolved problems in combinatorial games, \emph{Games of No Chance} (1996), Problem~20, p.~480.
 \item R.~K.~Guy and R.~J.~Nowakowski, Unsolved problems in combinatorial games, \emph{More Games of No Chance} (2002), Problem~20, p.~463.
 \item E.~R.~Berlekamp, J.~H.~Conway and R.~K.~Guy, \emph{Winning Ways for your Mathematical Plays}, 2nd ed., vol.~3, pp.~521--523.
-}
+\end{enumerate}\par}
+
+{\footnotesize\sffamily\textcolor{slate}{Prepared with AI assistance in the research, writing and code. Independent review is pending.}}
+
 \end{document}

@@ -18,3 +18,9 @@ Split out of the combined "Three historical problems" draft on 16 Dec 2026 as a 
 
 ## scripts/
 game.py, game.c (build: gcc -O2 game.c -o game; ./game 1024 40 7), explicit.c, gaps.c, table_check.py, with outputs.
+
+## Layout and author block (16 Dec 2026, after first Zenodo release)
+- Author line added under the title: Nicholas Perry, ORCID 0009-0006-4412-4445 (linked), Independent researcher, Council Bluffs, Iowa. PDF metadata now names the author and title.
+- Layout changed from the uploaded draft's style to the style of the earlier published notes: navy sans-serif title and numbered sections, theorem statements in shaded boxes, "Research draft" running header, author name in the footer.
+- The footer "Independent draft · Historical priority unverified" and the closing "not been peer reviewed" sentence are replaced by the standard line "Prepared with AI assistance in the research, writing and code. Independent review is pending."
+- No mathematical content changed.
